@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Customers\Tables;
 
+use App\Models\Order;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -19,7 +21,14 @@ class CustomersTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->searchable()->tooltip('name')->action(
+              Action::make('select')
+            ->requiresConfirmation()
+            ->action(function ($record): void {
+                //$this->dispatch('select-post', post: $record->getKey());
+
+            })),
+                TextColumn::make('orders.status'),
                 TextColumn::make('email')
                     ->label('Email address')
                     ->searchable(),
